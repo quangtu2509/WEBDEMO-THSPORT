@@ -7,22 +7,25 @@ import { toast } from "react-toastify";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const { login } = useAuth(); // Lấy hàm 'login' từ Context
-  const navigate = useNavigate(); // Dùng để chuyển trang
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
 
-    // Gọi hàm login "giả"
-    const success = login(email, password);
+    const success = await login(email, password);
 
     if (success) {
-      // Đăng nhập thành công, quay về trang chủ
+      toast.success("Đăng nhập thành công!");
       navigate("/");
     } else {
       toast.error("Sai email hoặc mật khẩu!");
     }
+    
+    setIsLoading(false);
   };
 
   return (
@@ -63,9 +66,10 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          className="w-full bg-primary text-white text-lg font-bold uppercase py-3 px-6 rounded-md transition-colors hover:bg-primary-dark mt-4"
+          disabled={isLoading}
+          className="w-full bg-primary text-white text-lg font-bold uppercase py-3 px-6 rounded-md transition-colors hover:bg-primary-dark mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Đăng nhập
+          {isLoading ? "Đang xử lý..." : "Đăng nhập"}
         </button>
 
         <p className="text-center mt-2 text-sm">

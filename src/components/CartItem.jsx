@@ -6,8 +6,9 @@ import { Link } from "react-router-dom";
 export default function CartItem({ item }) {
   const { updateQuantity, removeFromCart } = useCart();
 
-  const originalProductId = item.id.split("_")[0];
-  const productUrl = `/san-pham/${originalProductId}`;
+  // Fix: Check if item.id exists before splitting
+  const originalProductId = item.id ? item.id.split("_")[0] : item.id;
+  const productUrl = `/san-pham/${originalProductId || ''}`;
 
   const handleQuantityChange = (e) => {
     const newQuantity = parseInt(e.target.value, 10);

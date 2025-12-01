@@ -9,26 +9,31 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const { register } = useAuth(); // Lấy hàm 'register' từ Context
-  const navigate = useNavigate(); // Dùng để chuyển trang
+  const { register } = useAuth();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    
     if (password !== confirmPassword) {
       toast.error("Mật khẩu không khớp!");
       return;
     }
 
-    // Gọi hàm register "giả"
-    const success = register(name, email, password);
+    setIsLoading(true);
+
+    const success = await register(name, email, password);
 
     if (success) {
-      toast.success("Đăng ký thành công! Vui lòng đăng nhập.");
-      navigate("/dang-nhap"); // Chuyển đến trang đăng nhập
+      toast.success("Đăng ký thành công!");
+      navigate("/");
     } else {
-      toast.error("Đăng ký thất bại. Vui lòng thử lại.");
+      toast.error("Đăng ký thất bại. Email hoặc username đã tồn tại!");
     }
+    
+    setIsLoading(false);
   };
 
   return (
